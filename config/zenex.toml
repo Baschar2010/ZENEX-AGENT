@@ -1,0 +1,34 @@
+# ZENEX AGENT — Standardkonfiguration (optimiert fuer Windows 11, 16 GB RAM, AMD Ryzen 5 7530U)
+
+[zenex]
+name = "ZENEX AGENT"
+version = "1.0.0"
+language = "de-DE"
+german_tts_voice = "de-DE-ConradNeural"
+
+[memory_budget]
+# Verbindliches RAM-Ziel fuer alle laufenden ZENEX-Prozesse zusammen
+target_max_mb = 8192
+warn_mb = 6656
+hard_guard_mb = 7680
+max_concurrent_inference = 1
+
+[local_inference]
+# Konservative Defaults fuer CPU / integrierte AMD Radeon ohne NVIDIA-GPU
+num_gpu = 0
+num_ctx = 4096
+ollama_host = "http://127.0.0.1:11434"
+default_fallback_model = "qwen3.5:2b"
+auto_load_oversized_models = false
+
+[cloud_providers]
+# Keine Kreditkarte / kein kostenpflichtiges Abo erforderlich.
+# Optionale kostenlose API-Keys in %USERPROFILE%\.openjarvis\cloud-keys.env hinterlegen.
+primary_mode = "auto-free-fallback"
+omniroute_url = "http://127.0.0.1:20128"
+
+[security]
+bind_host = "127.0.0.1"
+require_approval_for_destructive_ops = true
+redact_secrets = true
+telemetry_enabled = false

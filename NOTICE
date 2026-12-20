@@ -1,0 +1,53 @@
+ZENEX AGENT
+Copyright 2026 Baschar2010 (https://github.com/Baschar2010/ZENEX-AGENT)
+
+This software is a derivative work integrating OpenJarvis and Open Ultron
+under the Apache License, Version 2.0. All original copyright, patent,
+trademark, and attribution notices are retained in LICENSE and this NOTICE
+file as required by Apache License 2.0, Section 4.
+
+Modifications made for ZENEX AGENT v1.0.0:
+- Added src/zenex/ integration layer (RAM guard & process-tree telemetry,
+  Windows dev toolchain discovery, German locale & TTS/STT command support,
+  free-tier provider health check, authorized workspace dev tools with
+  destructive-action approval gates, persistent task store, /v1/zenex/* API).
+- Ported core/ollama_host.py and dependency security floors from upstream
+  OpenJarvis (commit fc8b114).
+- Adapted OpenUltron (commit 3fd7ad9) desktop/voice defaults for 16 GB RAM
+  Windows systems without NVIDIA GPU, added German language/voice selection
+  and TTS pause/resume controls, updated HUD branding to ZENEX AGENT, and
+  removed third-party donation/payment popups and QR assets.
+
+-------------------------------------------------------------------------------
+
+Ultron (Open Ultron)
+Copyright 2026 Nitish (https://github.com/codeWithNitish01)
+
+This software is a derivative work based on OpenJarvis
+(https://github.com/open-jarvis/OpenJarvis), used under the Apache License,
+Version 2.0. The Apache License and the original copyright notices are retained
+in the LICENSE file, as required.
+
+OpenJarvis
+Copyright The OpenJarvis Authors and contributors.
+Developed at Hazy Research and the Scaling Intelligence Lab, Stanford University.
+Authors: Jon Saad-Falcon, Avanika Narayan, Robby Manihani, Tanvir Bhathal,
+Herumb Shandilya, Hakki Orhun Akengin, Gabriel Bo, Andrew Park, Matthew Hart,
+Caia Costello, Chuan Li, Christopher Re and Azalia Mirhoseini.
+Paper: "OpenJarvis: Personal AI, On Personal Devices", arXiv:2605.17172.
+
+ZENEX AGENT is an independent project and is not affiliated with or endorsed
+by the OpenJarvis authors, Stanford University, or the Open Ultron author.
+
+The humanoid look (frontend/public/sentinel) is built on the "Lee Perry-Smith"
+head scan by Lee Perry-Smith (Infinite Realities), licensed under Creative
+Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), loaded
+from the three.js examples; it is reshaped into a featureless form.
+three.js is (c) the three.js authors, MIT License.
+
+Voice identification uses the WeSpeaker ResNet34 speaker model trained on
+VoxCeleb (https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM),
+by the WeSpeaker authors (https://github.com/wenet-e2e/wespeaker), licensed
+under Creative Commons Attribution 4.0
+(https://creativecommons.org/licenses/by/4.0/). It is downloaded at first run
+and used unmodified.
