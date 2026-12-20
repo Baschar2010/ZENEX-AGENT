@@ -2,7 +2,7 @@
 
 <img src="assets/ultron-banner.png" alt="ZENEX AGENT — OpenJarvis + OpenUltron" width="760">
 
-# ZENEX AGENT (v1.0.0)
+# ZENEX AGENT (v1.1.0)
 
 **Ein vereinigter, autonomer KI-Agent für Windows — entstanden durch die direkte Integration von [OpenJarvis](https://github.com/open-jarvis/OpenJarvis) und [OpenUltron](https://github.com/codeWithNitish01/OpenUltron).**
 
@@ -19,7 +19,9 @@
 
 ZENEX AGENT führt **OpenJarvis** (`fc8b114`, Apache-2.0) und **OpenUltron** (`3fd7ad9`, Apache-2.0) in **einer einzigen Windows-Anwendung** zusammen — mit dem originalen **OpenUltron-HUD-Design** (WebGL Neural Orb, Sentinel-3D-Hologramm, dunkles Sci-Fi-Interface, Themen-Auswahl, System-/Aktivitäts-Panels).
 
-- **Ein gemeinsamer Agent, ein Start (`Start ZENEX.cmd`):** Keine zwei getrennten Programme nötig.
+- **Ein gemeinsamer Agent, ein Start (`Start ZENEX.cmd`):** Keine zwei getrennten Programme nötig; beim ersten Start richtet `scripts/zenex-setup.ps1` fehlende Komponenten automatisch ein.
+- **Lokales Multi-Modell-System (Hugging Face, v1.1.0):** Automatische Suche, Lizenzprüfung, Download und Verwaltung kostenloser **GGUF-Modelle** — mit Hardwareerkennung (`ultra_low` / `low` / `mid` / `high`), RAM-Sperre für ungeeignete Modelle und Wiederverwendung installierter Dateien.
+- **Gemeinsames persistentes Aufgabengedächtnis & Übergabe:** Wenn Modell A (Planung) an Modell B (Coding/Android/Web) und Modell C (Tests/Review) übergibt oder ein Modell abstürzt, bleibt der gesamte Arbeitsstand erhalten (`src/zenex/shared_memory.py` & `src/zenex/multi_model.py`).
 - **Übernehmen statt neu erfinden:** Original-Implementierungen beider Projekte bleiben erhalten; gezielte Erweiterungen liegen sauber getrennt in `src/zenex/`.
 - **Deutsch & mehrsprachig:** Standardmäßig auf Deutsch (`de-DE`) konfiguriert — inkl. deutscher Sprachausgabe (`de-DE-ConradNeural`), deutscher Bestätigungs-/Stoppwörter (`ja`, `klar`, `nein`, `abbrechen`, `stopp`) und englischer/hindi Unterstützung.
 - **Sprache UND Text parallel:** Direkt neben dem Mikrofon liegt das Texteingabefeld. Während der Sprachausgabe stehen **Pausieren / Fortsetzen** und **Stopp** bereit.
@@ -56,14 +58,18 @@ ZENEX AGENT führt **OpenJarvis** (`fc8b114`, Apache-2.0) und **OpenUltron** (`3
 ```powershell
 git clone https://github.com/Baschar2010/ZENEX-AGENT.git
 cd ZENEX-AGENT
-powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1 -WithVoice -WithDesktop
+.\Install ZENEX.cmd
 ```
 
-Für eine schlanke Installation nur mit Backend + HUD:
+Der automatische Einrichtungs-Assistent ([`scripts/zenex-setup.ps1`](scripts/zenex-setup.ps1)) erkennt Hardware (`x64`/`ARM64`, RAM, GPU, Speicherplatz), prüft/installiert Python über `winget`, baut `.venv` auf und lädt automatisch ein passendes kostenloses Hugging-Face-GGUF-Modell herunter. Unterstützt außerdem `-Mode update`, `-Mode repair` und `-Mode uninstall`.
+
+Für eine kompakte Offline-Steuerung ohne Modell-Download:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1
+powershell -ExecutionPolicy Bypass -File scripts\zenex-setup.ps1 -Mode install -SkipModelDownload
 ```
+
+Ein klassisches Windows-Setup-Skript liegt unter [`installer/ZENEX-AGENT.iss`](installer/ZENEX-AGENT.iss) (kompilierbar mit Inno Setup: `iscc installer\ZENEX-AGENT.iss`).
 
 ### Starten
 
@@ -126,7 +132,7 @@ ZENEX-AGENT/
 ## Tests
 
 ```powershell
-python -m unittest discover -s tests -p "test_zenex_integration.py" -v
+python -m unittest discover -s tests -p "test_zenex_*.py" -v
 cd frontend
 npm run build
 ```

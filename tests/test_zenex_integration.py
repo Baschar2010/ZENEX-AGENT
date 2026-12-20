@@ -40,7 +40,7 @@ from zenex.windows_env import detect_windows_tools  # noqa: E402
 
 class TestZenexIntegration(unittest.TestCase):
     def test_metadata_and_upstream_refs(self) -> None:
-        self.assertEqual(__version__, "1.0.0")
+        self.assertEqual(__version__, "1.1.0")
         self.assertEqual(UPSTREAM_VERSIONS["openjarvis"]["license"], "Apache-2.0")
         self.assertEqual(UPSTREAM_VERSIONS["openultron"]["license"], "Apache-2.0")
 

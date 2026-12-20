@@ -70,4 +70,28 @@ ZENEX AGENT setzt **keine Kreditkarte, kein kostenpflichtiges Abo und keinen Pfl
 | NVIDIA NIM (`build.nvidia.com`) | \$0 im Free Tier | Raten- und Credit-Limits gemäß Anbieter |
 | OpenRouter (`:free` Modelle) | \$0 für `:free` IDs | Tägliche/minütliche Ratenlimits; Modellliste ändert sich |
 | Google Gemini API | \$0 im Free Tier | RPM/TPM/Tageslimits gemäß Google AI Studio |
-| Lokales Ollama (z. B. `qwen3.5:2b`) | \$0 (lokal) | Begrenzt durch 16 GB System-RAM und AMD CPU/iGPU |
+| Lokales Ollama / GGUF (z. B. `qwen2.5-coder-3b-instruct-q4_k_m`) | \$0 (lokal, offline nach Download) | Begrenzt durch System-RAM, freien Speicherplatz und CPU/GPU |
+
+---
+
+## v1.1.0 Erweiterung: Lokales Multi-Modell-System (Hugging Face) & universelle Einrichtung
+
+Ohne das originale OpenUltron-Design zu verändern, ergänzt `v1.1.0` vier schlanke Module in `src/zenex/` sowie ein standardmäßig einklappbares Panel (`ZenexMultiModelPanel.tsx`) im bestehenden `jv-right`-Layout:
+
+| Modul | Verantwortung |
+|---|---|
+| `src/zenex/hardware_detect.py` | Universelle Erkennung von Windows-Version, CPU, `x64`/`ARM64`, Kernen, Gesamt-/freiem RAM, GPU/VRAM, freiem Speicherplatz und Beschleunigung (`cpu`, `cuda`, `vulkan`, `directml`) + Tiering (`ultra_low`, `low`, `mid`, `high`). |
+| `src/zenex/hf_manager.py` | Live-Suche über die offizielle Hugging Face Hub API (`https://huggingface.co/api/models`), kuratierter kostenloser GGUF-Katalog, Lizenzprüfung (`apache-2.0`, `mit`, `qwen-research`, `llama3.2`, etc.), Download mit Resume/SHA256, RAM- und Speicherplatz-Vorprüfung **vor** dem Download sowie Wiederverwendung installierter Dateien. |
+| `src/zenex/shared_memory.py` | Persistentes, atomar gespeichertes Aufgabengedächtnis (`zenex_memory/<task_id>.json`) mit Auftrag, Schritten, analysierten/geänderten/erstellten Dateien, Projektstruktur, Fehlern, Tests, offenen Aufgaben, nächsten Schritten, Entscheidungen und Handoff-Historie + `build_handoff_prompt()`. |
+| `src/zenex/multi_model.py` | Rollenbasierte Modellauswahl (`planning`, `coding`, `testing`, `review`, `fast_chat`, `android`, `web`), Vermeidung unnötiger Wechsel, sequenzielles Entladen vor Modellwechsel (RAM-Ziel ≤ 8 GB), Fehler-/Absturzerkennung mit Cooldown und automatischem Failover ohne Fortschrittsverlust. |
+
+### Neue API-Endpunkte (`/v1/zenex/*`)
+- `GET /v1/zenex/hardware` — Hardwareprofil + empfohlene Rollen-Modelle
+- `GET /v1/zenex/runtime` — Erkannte GGUF-Laufzeiten (`ollama`, `llama.cpp`)
+- `GET /v1/zenex/hf/catalog`, `GET /v1/zenex/hf/search?q=...`, `GET /v1/zenex/hf/models`, `POST /v1/zenex/hf/download`, `DELETE /v1/zenex/hf/models/{model_id}`
+- `GET/POST /v1/zenex/memory`, `GET/PATCH /v1/zenex/memory/{task_id}` (inkl. `handoff_prompt`)
+- `GET /v1/zenex/orchestrator/state`, `POST /v1/zenex/orchestrator/select`, `POST /v1/zenex/orchestrator/handoff`, `POST /v1/zenex/orchestrator/failure`, `POST /v1/zenex/orchestrator/resume/{task_id}`
+
+### Universeller Windows-Installer
+- `Install ZENEX.cmd` + `scripts/zenex-setup.ps1` (`install` / `update` / `repair` / `uninstall`): erkennt Architektur (`x64`/`ARM64`), prüft/installiert Python über `winget`, erstellt `.venv`, wählt das passende kostenlose Hugging-Face-GGUF-Modell anhand der Hardware aus und prüft die Installation.
+- `installer/ZENEX-AGENT.iss`: Inno-Setup-Skript für ein klassisches Windows-Setup (`iscc installer\ZENEX-AGENT.iss`). Hinweis: Auf Systemen ohne vorinstallierten Inno-Setup-Compiler kann das sofort nutzbare ZIP-Paket mit `Install ZENEX.cmd` verwendet werden.

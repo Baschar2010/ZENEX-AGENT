@@ -6,11 +6,15 @@ under the Apache License, Version 2.0. All original copyright, patent,
 trademark, and attribution notices are retained in LICENSE and this NOTICE
 file as required by Apache License 2.0, Section 4.
 
-Modifications made for ZENEX AGENT v1.0.0:
+Modifications made for ZENEX AGENT v1.0.0 - v1.1.0:
 - Added src/zenex/ integration layer (RAM guard & process-tree telemetry,
   Windows dev toolchain discovery, German locale & TTS/STT command support,
   free-tier provider health check, authorized workspace dev tools with
   destructive-action approval gates, persistent task store, /v1/zenex/* API).
+- Added v1.1.0 universal hardware detection, Hugging Face GGUF model manager
+  with license/RAM checks, persistent shared task memory, multi-model
+  orchestrator with handoff & crash failover, collapsible Models HUD panel,
+  and automated Windows setup/repair/uninstall tooling.
 - Ported core/ollama_host.py and dependency security floors from upstream
   OpenJarvis (commit fc8b114).
 - Adapted OpenUltron (commit 3fd7ad9) desktop/voice defaults for 16 GB RAM

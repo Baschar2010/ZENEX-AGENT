@@ -100,7 +100,7 @@ def authorize_dir(path: str) -> str:
             _write_json(_auth_file(), dirs)
     try:
         log_action("zenex_authorize_dir", {"path": resolved}, "authorized", "api")
-    except OSError:
+    except Exception:
         pass
     return resolved
 
@@ -182,7 +182,7 @@ def write_project_file(root: str, rel_path: str, content: str) -> dict[str, Any]
     target.write_text(content, encoding="utf-8")
     try:
         log_action("zenex_write_file", {"path": str(target)}, f"{len(content)} chars", "api")
-    except OSError:
+    except Exception:
         pass
     return {"path": rel_path, "bytes_written": len(content.encode("utf-8"))}
 
@@ -200,7 +200,7 @@ def delete_project_file(root: str, rel_path: str, confirmed: bool = False) -> di
     target.unlink()
     try:
         log_action("zenex_delete_file", {"path": str(target)}, "deleted", "api")
-    except OSError:
+    except Exception:
         pass
     return {"deleted": True, "path": rel_path}
 
@@ -245,7 +245,7 @@ def run_dev_command(
         stderr = redact((proc.stderr or "")[-10000:])
         try:
             log_action("zenex_run_command", {"cwd": str(target), "shell": shell}, f"exit {proc.returncode}", "api")
-        except OSError:
+        except Exception:
             pass
         return {
             "executed": True,

@@ -1,7 +1,7 @@
 @echo off
 setlocal
-rem ZENEX AGENT — einheitlicher Start (OpenJarvis + OpenUltron)
-rem Startet Backend, Desktop-Tray/Orb und HUD mit RAM-Optimierung (Ziel <= 8 GB).
+rem ZENEX AGENT v1.1 — einheitlicher Start (OpenJarvis + OpenUltron + Hugging Face Multi-Modell)
+rem Richtet bei fehlender Umgebung automatisch alles Nötige ein.
 cd /d "%~dp0"
 
 if not defined ZENEX_RAM_BUDGET_MB set "ZENEX_RAM_BUDGET_MB=8192"
@@ -16,13 +16,19 @@ if not defined ZENEX_LANG set "ZENEX_LANG=de-DE"
 if not defined ZENEX_GERMAN_VOICE set "ZENEX_GERMAN_VOICE=de-DE-ConradNeural"
 
 set "PYTHONPATH=%~dp0src;%PYTHONPATH%"
+
+if not exist ".venv\Scripts\python.exe" (
+    echo [ZENEX AGENT] Erste Einrichtung wird automatisch gestartet...
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\zenex-setup.ps1" -Mode install -WithVoice -WithDesktop
+    if errorlevel 1 (
+        echo [ZENEX AGENT] Einrichtung fehlgeschlagen.
+        pause
+        exit /b 1
+    )
+)
+
 if exist ".venv\Scripts\pythonw.exe" (
     start "" ".venv\Scripts\pythonw.exe" -m ultron.ultron_desktop --open
-) else if exist ".venv\Scripts\python.exe" (
-    start "" ".venv\Scripts\python.exe" -m ultron.ultron_desktop --open
 ) else (
-    echo [ZENEX AGENT] Keine virtuelle Umgebung (.venv) gefunden.
-    echo Bitte fuehre zuerst aus: powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1
-    pause
-    exit /b 1
+    start "" ".venv\Scripts\python.exe" -m ultron.ultron_desktop --open
 )
